@@ -11,14 +11,16 @@
     <PublishTrimmed>true</PublishTrimmed>
     <PublishReadyToRun>true</PublishReadyToRun>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-    <PublishDir>$(MSBuildProjectDirectory)\bin\Publish</PublishDir>
+    <PublishDir>$(MSBuildProjectDirectory)\bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\publish</PublishDir>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
   </PropertyGroup>  
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" Version="0.11.5" />
+    <TrimmerRootAssembly Include="Mono.Cecil" />
   </ItemGroup>
   <Target Name="AutoPublishAfterBuild" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' ">
     <Message Text="Auto-publishing as single file after build..." Importance="high" />
-    <Exec Command="dotnet publish -c $(Configuration) -r $(RuntimeIdentifier) --no-build -o &quot;$(PublishDir)&quot;" />
+    <Exec Command="dotnet publish -c $(Configuration) -r $(RuntimeIdentifier) --no-build" />
     <Message Text="Single file executable published to: $(PublishDir)" Importance="high" />
   </Target>
 </Project>
